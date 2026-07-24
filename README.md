@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 밀리프 키친 (Mealleaf Kitchen)
 
-## Getting Started
+샐러드 · 샌드위치 · 밸런스 도시락 · 오피스 케이터링 정기배송 브랜드 홈페이지.
+마이핏웹 포트폴리오(PORT-004)용 **가상 브랜드** 웹사이트입니다.
 
-First, run the development server:
+> 슬로건 — **채우는 포만감, 이어지는 건강 루틴**
+
+## 기술 스택
+
+- **Next.js 16** (App Router, React 19, TypeScript)
+- **Tailwind CSS v4**
+- **Framer Motion** — 스크롤 리빌·마그네틱 버튼·인터랙션
+- **Phosphor Icons** — 아이콘(이모지 미사용)
+- **Pretendard + Outfit** — 한글/영문 타이포그래피
+
+## 주요 구성
+
+| 섹션 | 인터랙션 |
+| --- | --- |
+| 히어로 | 30초 퀵 플랜 파인더(목적·횟수·요일 선택) |
+| 식사 플랜 | 5개 플랜 인터랙티브 셀렉터 |
+| 메뉴 구성 | 카테고리·검색·필터·알레르기 제외 + 빈 상태 |
+| 정기배송 | STEP 01–06 타임라인 |
+| 개인화 추천 | 단계별 진단 → 추천 플랜 결과 |
+| 오피스 주문 | 견적 문의 폼(유효성 검사·완료 상태) |
+| 배송 안내 | 배송지역 조회(로딩 상태)·주문 마감 캘린더 |
+| 콘텐츠·리뷰 | 메뉴 스토리·가이드·실구매 후기 원칙 안내 |
+| FAQ / 브랜드 | 아코디언 / 네이밍·포지셔닝 |
+
+## 로컬 실행
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # 프로덕션 빌드
+npm start        # 프로덕션 서버
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Vercel 배포
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 방법 A — Git 연동(권장)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. 이 폴더(`mealleaf/`)를 GitHub 저장소로 푸시합니다.
+2. [vercel.com/new](https://vercel.com/new) 에서 저장소를 import 합니다.
+3. Framework Preset은 자동으로 **Next.js** 로 감지됩니다. 별도 설정 없이 **Deploy**.
 
-## Learn More
+### 방법 B — Vercel CLI
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm i -g vercel
+vercel          # 최초 배포(프로젝트 연결)
+vercel --prod   # 프로덕션 배포
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+빌드 커맨드 `next build`, 출력은 자동 감지됩니다. 별도 `vercel.json` 은 필요하지 않습니다.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 이미지 정책
 
-## Deploy on Vercel
+- 모든 식품 이미지는 생성형 이미지로 제작했으며, 섹션·메뉴별로 **중복 없이** 서로 다른 이미지를 사용합니다.
+- 참고 사이트 캡처나 실제 제품 사진은 사용하지 않습니다.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 검수 안내 (론칭 전 교체 필요)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+기획안 검수 항목에 따라 아래는 `[실제 정보 입력 필요]` 자리표시자로 두었습니다.
+
+- 고객센터/운영시간/주소/사업자 정보
+- 실제 가격·영양 수치(현재 "예시" 라벨)
+- 폼 제출 연동(견적·문의), 개인정보 수집 동의·보유기간
+- 실제 구매 확인 후기 연동(가상 후기·평점 미사용)
